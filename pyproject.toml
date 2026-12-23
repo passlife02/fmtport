@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fmtport"
+version = "0.1.0"
+description = "以 NestedText 为枢纽的命令行格式转换器：JSON / YAML / TOML / XML / HJSON / HUML / MAML 互转，支持 YAML Path 显式类型转换。"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Unlicense"}
+authors = [{name = "passlife02"}]
+keywords = ["NestedText", "JSON", "YAML", "TOML", "XML", "CLI", "config", "converter"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "cattrs",
+    "nestedtext",
+    "plumbum",
+    "rich",
+    "ruamel.yaml",
+    "wrapt",
+    "yamlpath>=3.6.9",
+]
+
+[project.optional-dependencies]
+all = ["hjson", "maml-py", "pyhuml", "tomli", "tomli-w", "xmltodict"]
+test = ["pytest>=8", "hjson", "maml-py", "pyhuml", "tomli", "tomli-w", "xmltodict"]
+
+[project.scripts]
+fmtport = "fmtport.ui:PortOut"
+fmtback = "fmtport.ui:PortIn"
+fmtx = "fmtport.ui:PortAcross"
+
+[tool.setuptools.packages.find]
+include = ["fmtport*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

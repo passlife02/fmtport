@@ -1,0 +1,10 @@
+{
+  "service": {
+    "name": "fmtport",
+    "port": 8080,
+    "debug": true,
+    "ratio": 0.75,
+    "fallback": null,
+    "tags": ["cli", "converter"]
+  }
+}
