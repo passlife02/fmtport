@@ -1,0 +1,6 @@
+name: fmtport
+port: 8080
+debug: yes
+tags:
+  - cli
+  - config
